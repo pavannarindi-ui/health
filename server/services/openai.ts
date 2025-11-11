@@ -48,7 +48,7 @@ export async function analyzeMedicalChat(message: string, context?: string): Pro
     const userMessage = context ? `Context: ${context}\n\nQuestion: ${message}` : message;
 
     const response = await groq.chat.completions.create({
-      model: "llama3-70b-8192",
+      model: "llama-3.3-70b-versatile",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userMessage }
@@ -118,7 +118,7 @@ export async function analyzeSymptoms(
     `;
 
     const response = await groq.chat.completions.create({
-      model: "llama3-70b-8192",
+      model: "llama-3.3-70b-versatile",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userInput }
@@ -184,7 +184,7 @@ export async function generateFollowUpPlan(
     `;
 
     const response = await groq.chat.completions.create({
-      model: "llama3-70b-8192",
+      model: "llama-3.3-70b-versatile",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userInput }

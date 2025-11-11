@@ -6,6 +6,12 @@ import { createServer } from "http";
 
 // server/storage.ts
 import { randomUUID } from "crypto";
+import dotenv from "dotenv";
+dotenv.config();
+
+console.log("API Key Loaded:", process.env.GROQ_API_KEY);
+
+
 var MemStorage = class {
   users;
   medicalRecords;
@@ -25,9 +31,9 @@ var MemStorage = class {
   initializeSampleData() {
     const sampleUser = {
       id: "user-1",
-      email: "sarah@example.com",
-      firstName: "Sarah",
-      lastName: "Johnson",
+      email: "Eagles@example.com",
+      firstName: "Eagles",
+      lastName: "war",
       profileImageUrl: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
       healthScore: 85,
       createdAt: /* @__PURE__ */ new Date(),
@@ -358,10 +364,11 @@ var doctorLoginSchema = z.object({
 
 // server/services/openai.ts
 import Groq from "groq-sdk";
-var groq = new Groq({
-  apiKey: process.env.OPENAI_API_KEY
-  // Using the same env var name for compatibility
+
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY, // ✅ Make sure it's correct
 });
+
 async function analyzeMedicalChat(message, context) {
   try {
     const systemPrompt = `You are a medical AI assistant. Provide helpful, accurate medical information while always emphasizing the importance of professional medical consultation. 
@@ -384,7 +391,7 @@ async function analyzeMedicalChat(message, context) {
 
 Question: ${message}` : message;
     const response = await groq.chat.completions.create({
-      model: "llama3-70b-8192",
+      model: "llama-3.3-70b-versatile",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userMessage }
@@ -443,7 +450,7 @@ async function analyzeSymptoms(bodyPart, symptoms, painLevel, duration, addition
     Additional Info: ${additionalInfo || "None"}
     `;
     const response = await groq.chat.completions.create({
-      model: "llama3-70b-8192",
+      model: "llama-3.3-70b-versatile",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userInput }
@@ -495,7 +502,7 @@ async function generateFollowUpPlan(diagnosis, riskLevel, currentSymptoms) {
     Current Symptoms: ${currentSymptoms}
     `;
     const response = await groq.chat.completions.create({
-      model: "llama3-70b-8192",
+      model: "llama-3.3-70b-versatile",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userInput }

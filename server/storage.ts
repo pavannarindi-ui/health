@@ -75,9 +75,9 @@ export class MemStorage implements IStorage {
     // Create sample user
     const sampleUser: User = {
       id: "user-1",
-      email: "sarah@example.com",
-      firstName: "Sarah",
-      lastName: "Johnson",
+      email: "Eagles@example.com",
+      firstName: "Eagles",
+      lastName: "war",
       profileImageUrl: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
       healthScore: 85,
       createdAt: new Date(),
